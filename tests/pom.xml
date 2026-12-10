@@ -27,6 +27,7 @@
         <module>surefire-2.22</module>
         <module>surefire-3.5</module>
         <module>surefire-3.6</module>
+        <module>surefire-3.7</module>
     </modules>
 
     <build>

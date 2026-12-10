@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import javax.annotation.Nullable;
 
 /**
  * Copy of a fixture project with the extension enabled and an isolated cache storage
@@ -34,9 +35,11 @@ final class TestProject {
     private final Path cacheDir;
     private final Path markerFile;
     private final String pluginVersion;
+    @Nullable
+    private final String pluginRepository;
 
-    static TestProject create(Path workDir, Fixture fixture, String pluginVersion) {
-        TestProject project = new TestProject(workDir, pluginVersion);
+    static TestProject create(Path workDir, Fixture fixture, String pluginVersion, @Nullable String pluginRepository) {
+        TestProject project = new TestProject(workDir, pluginVersion, pluginRepository);
         for (String file : FIXTURE_FILES) {
             project.write(file, readResource("/fixtures/" + fixture.directory() + "/" + file));
         }
@@ -52,11 +55,12 @@ final class TestProject {
         return project;
     }
 
-    private TestProject(Path workDir, String pluginVersion) {
+    private TestProject(Path workDir, String pluginVersion, @Nullable String pluginRepository) {
         this.projectDir = workDir.resolve("project");
         this.cacheDir = workDir.resolve("cache");
         this.markerFile = workDir.resolve("executed-tests.txt");
         this.pluginVersion = pluginVersion;
+        this.pluginRepository = pluginRepository;
     }
 
     BuildResult build(String... extraArgs) {
@@ -66,6 +70,10 @@ final class TestProject {
             "-DtestPlugin.version=" + pluginVersion,
             "-DcacheStorageUrl=" + cacheDir,
             "-Dsample.marker=" + markerFile));
+        if (pluginRepository != null) {
+            // activates the "plugin-repository" profile of the fixture
+            args.add("-DtestPlugin.repository=" + pluginRepository);
+        }
         args.addAll(Arrays.asList(extraArgs));
         return MavenRunner.run(projectDir, args);
     }

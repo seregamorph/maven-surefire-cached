@@ -3,6 +3,7 @@ package com.github.seregamorph.maven.test.testkit;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.nio.file.Path;
+import javax.annotation.Nullable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -20,17 +21,27 @@ public abstract class AbstractPluginCacheIT {
 
     private final String pluginVersion;
     private final Fixture fixture;
+    @Nullable
+    private final String pluginRepository;
 
     private TestProject project;
 
     protected AbstractPluginCacheIT(String pluginVersion, Fixture fixture) {
+        this(pluginVersion, fixture, null);
+    }
+
+    /**
+     * @param pluginRepository additional repository of the plugins, e.g. a staging one for not yet released versions
+     */
+    protected AbstractPluginCacheIT(String pluginVersion, Fixture fixture, @Nullable String pluginRepository) {
         this.pluginVersion = pluginVersion;
         this.fixture = fixture;
+        this.pluginRepository = pluginRepository;
     }
 
     @BeforeEach
     void createProject(@TempDir Path workDir) {
-        project = TestProject.create(workDir, fixture, pluginVersion);
+        project = TestProject.create(workDir, fixture, pluginVersion, pluginRepository);
     }
 
     @Test

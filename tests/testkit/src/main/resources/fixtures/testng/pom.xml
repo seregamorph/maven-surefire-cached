@@ -49,4 +49,28 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>plugin-repository</id>
+            <activation>
+                <property>
+                    <name>testPlugin.repository</name>
+                </property>
+            </activation>
+            <!-- surefire resolves its providers as project dependencies of the plugin, hence both lists -->
+            <repositories>
+                <repository>
+                    <id>test-plugin-repository</id>
+                    <url>${testPlugin.repository}</url>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>test-plugin-repository</id>
+                    <url>${testPlugin.repository}</url>
+                </pluginRepository>
+            </pluginRepositories>
+        </profile>
+    </profiles>
 </project>

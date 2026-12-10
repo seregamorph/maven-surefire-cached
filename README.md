@@ -304,7 +304,7 @@ Supported test frameworks (all that work via `maven-surefire`):
 ## Integration tests
 The [tests](tests) modules run sample projects against real `surefire`/`failsafe` plugins (not a part of the release):
 ```shell
-./mvnw clean verify -pl tests/surefire-2.22,tests/surefire-3.5,tests/surefire-3.6 -am
+./mvnw clean verify -pl tests/surefire-2.22,tests/surefire-3.5,tests/surefire-3.6,tests/surefire-3.7 -am
 ```
 
 ## Monitoring
