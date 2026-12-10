@@ -294,12 +294,18 @@ which calculates task inputs (classpath elements hash codes) and reuses existing
 ### Supported versions
 * `Java` 8+
 * `Maven` 3.8.x, 3.9.x, 3.10.x and 4.0.x
-* `maven-surefire-plugin`/`maven-failsafe-plugin` `2.22.x`..`3.5.x`
+* `maven-surefire-plugin`/`maven-failsafe-plugin` `2.22.x`..`3.6.x`
 
 Supported test frameworks (all that work via `maven-surefire`):
 * `JUnit 4`
 * `JUnit 5/6 Jupiter` (and other based on `JUnit 5/6 platform`)
 * `TestNG` (both bare TestNG and JUnit platform [testng-engine](https://github.com/junit-team/testng-engine))
+
+## Integration tests
+The [tests](tests) modules run sample projects against real `surefire`/`failsafe` plugins (not a part of the release):
+```shell
+./mvnw clean verify -pl tests/surefire-2.22,tests/surefire-3.5,tests/surefire-3.6 -am
+```
 
 ## Monitoring
 If you run a cache server, it's possible to scrape Prometheus metrics via http://localhost:8080/actuator/prometheus

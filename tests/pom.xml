@@ -1,0 +1,77 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.github.seregamorph</groupId>
+        <artifactId>maven-surefire-cached</artifactId>
+        <version>0.32-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>surefire-cached-tests</artifactId>
+    <packaging>pom</packaging>
+    <name>surefire-cached-tests</name>
+    <description>Integration tests of the extension with real surefire/failsafe plugins (not released)</description>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.deploy.skip>true</maven.deploy.skip>
+        <maven.javadoc.skip>true</maven.javadoc.skip>
+        <maven.source.skip>true</maven.source.skip>
+        <maven-invoker-plugin.version>3.10.1</maven-invoker-plugin.version>
+    </properties>
+
+    <modules>
+        <module>testkit</module>
+        <module>surefire-2.22</module>
+        <module>surefire-3.5</module>
+        <module>surefire-3.6</module>
+    </modules>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-invoker-plugin</artifactId>
+                    <version>${maven-invoker-plugin.version}</version>
+                    <configuration>
+                        <!-- the testkit and the extension behind it are test scoped dependencies -->
+                        <scope>test</scope>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <!-- the nested builds resolve the extension from the local repository -->
+                            <id>install-extension</id>
+                            <phase>pre-integration-test</phase>
+                            <goals>
+                                <goal>install</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>${maven-surefire.version}</version>
+                    <configuration>
+                        <systemPropertyVariables>
+                            <testkit.mavenHome>${maven.home}</testkit.mavenHome>
+                            <testkit.localRepository>${settings.localRepository}</testkit.localRepository>
+                            <testkit.extensionVersion>${project.version}</testkit.extensionVersion>
+                        </systemPropertyVariables>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                                <goal>verify</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
