@@ -4,7 +4,7 @@
 
     <groupId>com.github.seregamorph</groupId>
     <artifactId>maven-surefire-cached</artifactId>
-    <version>0.32-SNAPSHOT</version>
+    <version>0.33-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>maven-surefire-cached</name>
     <description>
@@ -45,7 +45,7 @@
         <!--
         https://maven.apache.org/guides/mini/guide-reproducible-builds.html
         -->
-        <project.build.outputTimestamp>2026-07-07T20:50:52Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-12T19:02:43Z</project.build.outputTimestamp>
 
         <maven.version>4.0.0-rc-7</maven.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
