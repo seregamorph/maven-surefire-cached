@@ -21,7 +21,7 @@ Add to the `.mvn/extensions.xml` of your project:
     <extension>
         <groupId>com.github.seregamorph</groupId>
         <artifactId>surefire-cached-extension</artifactId>
-        <version>0.31</version>
+        <version>0.32</version>
     </extension>
 </extensions>
 ```
@@ -200,7 +200,7 @@ First you need to use this extension in `.mvn/extensions.xml` (instead of the re
     <extension>
         <groupId>com.github.seregamorph</groupId>
         <artifactId>surefire-cached-extension-s3</artifactId>
-        <version>0.31</version>
+        <version>0.32</version>
     </extension>
 </extensions>
 ```
@@ -294,7 +294,7 @@ which calculates task inputs (classpath elements hash codes) and reuses existing
 ### Supported versions
 * `Java` 8+
 * `Maven` 3.8.x, 3.9.x, 3.10.x and 4.0.x
-* `maven-surefire-plugin`/`maven-failsafe-plugin` `2.22.x`..`3.6.x`
+* `maven-surefire-plugin`/`maven-failsafe-plugin` `2.22.x`..`3.7.x`
 
 Supported test frameworks (all that work via `maven-surefire`):
 * `JUnit 4`
@@ -338,7 +338,7 @@ Queries:
 </details>
 
 ## Related projects
-### Turbo reactor
+### Turbo builder
 The default Maven multi-module build does not do an efficient multi-core CPU utilization.
 See [turbo-builder](https://github.com/seregamorph/maven-turbo-reactor) for more details. This extension is
 compatible with `maven-surefire-cached` extension.
