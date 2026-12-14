@@ -9,8 +9,6 @@ import com.github.seregamorph.maven.test.testkit.Fixture;
 class JunitJupiterIT extends AbstractPluginCacheIT {
 
     JunitJupiterIT() {
-        // TODO remove the staging repository after 3.7.0 is released to Maven Central
-        super("3.7.0", Fixture.JUNIT_JUPITER,
-            "https://repository.apache.org/content/repositories/maven-2510/");
+        super("3.7.0", Fixture.JUNIT_JUPITER);
     }
 }
