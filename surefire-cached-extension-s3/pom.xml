@@ -30,5 +30,19 @@
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>signin</artifactId>
         </dependency>
+        <!-- web identity tokens (e.g. EKS IRSA, OIDC) and assume role profiles -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sts</artifactId>
+        </dependency>
+        <!-- AWS IAM Identity Center (SSO) profiles -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sso</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>ssooidc</artifactId>
+        </dependency>
     </dependencies>
 </project>
