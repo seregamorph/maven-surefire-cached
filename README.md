@@ -216,7 +216,14 @@ Depending on the authorization provider these environment variables may be used
 * `AWS_ACCESS_KEY_ID`
 * `AWS_SECRET_ACCESS_KEY`
 
-For the other options (including loading from `~/.aws/credentials`) see
+The extension uses the AWS SDK default credentials provider chain, all its credential sources are supported:
+* environment variables or system properties (static keys, also exported by `aws-actions/configure-aws-credentials`)
+* web identity token file (`AWS_ROLE_ARN` and `AWS_WEB_IDENTITY_TOKEN_FILE`, e.g. EKS IAM roles for service accounts)
+* `~/.aws/credentials` and `~/.aws/config` profiles, including assume role (`role_arn`), IAM Identity Center
+  (`aws sso login`), `aws login` and `credential_process`
+* container credentials (ECS task role, EKS Pod Identity) and EC2 instance profile
+
+For details see
 [AWS documentation](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/credentials-chain.html)
 
 The entities will be saved in S3 with [cacheExpirationHours](README.md#global-configuration) expiration timeout.
