@@ -19,7 +19,7 @@
         <maven.deploy.skip>true</maven.deploy.skip>
         <maven.javadoc.skip>true</maven.javadoc.skip>
         <maven.source.skip>true</maven.source.skip>
-        <maven-invoker-plugin.version>3.10.1</maven-invoker-plugin.version>
+        <maven-invoker-plugin.version>3.11.0</maven-invoker-plugin.version>
     </properties>
 
     <modules>
